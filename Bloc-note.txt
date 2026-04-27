@@ -1,0 +1,1413 @@
+EX1)
+def voisins_entrants(adj, x):
+    liste_v_e = []
+    for i, e in enumerate(adj):
+        if x in e:
+            liste_v_e.append(i)
+
+    return liste_v_e
+
+
+print(voisins_entrants([[1, 2], [2], [0], [0]], 0))
+print(voisins_entrants([[1, 2], [2], [0], [0]], 1))
+-------
+def nombre_suivant(s):
+    '''Renvoie le nombre suivant de celui representé par s
+    en appliquant le procédé de lecture.'''
+    resultat = ''
+    chiffre = s[0]
+    compte = 1
+    for i in range(1, len(s)): 
+        if s[i] == chiffre:
+            compte = compte + 1 
+        else:
+            resultat += str(compte) + chiffre 
+            chiffre = s[i] 
+            compte = 1
+    lecture_chiffre = str(compte) + chiffre 
+    resultat += lecture_chiffre
+    return resultat
+
+print(nombre_suivant("1211"))
+print(nombre_suivant("311"))
+-------------------------
+Ex2)
+def max_et_indice(tab):
+    max_i = 0
+    max_v = tab[0]
+    for i, e in enumerate(tab):
+        if e > max_v:
+            max_i = i
+            max_v = e
+    
+    return max_v, max_i
+
+print(max_et_indice([1, 5, 6, 9, 1, 2, 3, 7, 9, 8]))
+print(max_et_indice([-2]))
+print(max_et_indice([-1,-1, 3, 3, 3]))
+print(max_et_indice([1, 1, 1, 1]))
+-----
+
+def est_un_ordre(tab):
+    '''
+    Renvoie True si tab est de longueur n et contient tous les
+    entiers de 1 à n, False sinon
+    '''
+    n = len(tab)
+    # les entiers vus lors du parcours
+    vus = [] 
+
+    for x in tab:
+        if x < 1 or x > n or x in vus: 
+            return False
+        vus.append(x) 
+    return True
+
+def nombre_points_rupture(ordre):
+    '''
+    Renvoie le nombre de point de rupture de ordre qui représente 
+    un ordre de gènes de chromosome
+    '''
+    # on vérifie que ordre est un ordre de gènes
+    assert (est_un_ordre(ordre)) 
+    n = len(ordre)
+    nb = 0
+    if ordre[0] != 1: # le premier n'est pas 1 
+        nb = nb + 1
+    i = 0
+    while i < n - 1: 
+        if ordre[i] - ordre[i+1] not in [-1, 1]: # l'écart n'est pas 1 
+            nb = nb + 1
+        i = i + 1
+    if ordre[i] != n: # le dernier n'est pas n 
+        nb = nb + 1
+    return nb
+---------------------------
+Ex3)
+def fibonacci(n):
+    if n in (0, 1):
+        return n
+    return fibonacci(n-2) + fibonacci(n-1)
+----
+def eleves_du_mois(eleves, notes):
+    note_maxi = 0
+    meilleurs_eleves = [] 
+
+    for i in range(len(eleves)): 
+        if notes[i] == note_maxi: 
+            meilleurs_eleves.append(eleves[i]) 
+        elif notes[i] > note_maxi:
+            note_maxi = notes[i] 
+            meilleurs_eleves = [eleves[i]] 
+
+    return (note_maxi, meilleurs_eleves)
+------------------------
+4)def ecriture_binaire_entier_positif(n):
+    bin_str = ""
+    while n:
+        r = n % 2
+        n = n // 2
+        bin_str = str(r) + bin_str
+
+    if not bin_str:
+        bin_str = "0"
+
+    return bin_str
+--------
+def echange(tab, i, j):
+    '''Echange les éléments d'indice i et j dans le tableau tab.'''
+    temp = tab[i] 
+    tab[i] = tab[j] 
+    tab[j] = temp
+
+def tri_bulles(tab):
+    '''Trie le tableau tab dans l'ordre croissant
+    par la méthode du tri à bulles.'''
+    n = len(tab)
+    for i in range(n): 
+        for j in range(n-1): 
+            if tab[j] > tab[j+1]: 
+                echange(tab, j, j+1)
+-------------------------
+5)def renverse(mot):
+    return mot[::-1]
+
+print(renverse(""))
+print(renverse("abc"))
+print(renverse("informatique"))
+---------
+def crible(n):
+    """Renvoie un tableau contenant tous les nombres premiers
+    plus petits que n."""
+    premiers = []
+    tab = [True] * n
+    tab[0], tab[1] = False, False
+    for i in range(n):
+        if tab[i]:
+            premiers.append(i) 
+            multiple = 2 * i
+            while multiple < n:
+                tab[multiple] = False 
+                multiple = multiple + i
+    return premiers
+------------------------
+6)def liste_puissances(a, n):
+    liste = []
+    x = a
+    for _ in range(n):
+        liste.append(x)
+        x *= a
+
+    return liste
+
+def liste_puissances_borne(a, borne):
+    liste = []
+    x = a
+    while x < borne:
+        liste.append(x)
+        x *= a 
+
+    return liste
+
+----
+def codes_parfait(mot):
+    """Renvoie un triplet 
+    (code_additionne, code_concatene, mot_est_parfait) où :
+    - code_additionne est la somme des codes des lettres du mot ;
+    - code_concatene est le code des lettres du mot concaténées ;
+    - mot_est_parfait est un booléen indiquant si le mot est parfait."""
+    code_concatene = ""
+    code_additionne = 0 
+    for c in mot:
+        code_concatene = code_concatene + str(dico[c])
+        code_additionne = code_additionne + dico[c] 
+    code_concatene = int(code_concatene)
+    mot_est_parfait = code_concatene % code_additionne == 0 
+    return code_additionne, code_concatene, mot_est_parfait
+----------------------
+7)def nbr_occurrences(chaine):
+    dico = {}
+    for c in chaine:
+        if c not in dico:
+            dico[c] = 1
+        else:
+            dico[c] += 1
+
+    return dico
+----
+def fusion(tab1,tab2):
+    '''Fusionne deux tableaux triés et renvoie
+    le nouveau tableau trié.'''
+    n1 = len(tab1)
+    n2 = len(tab2)
+    tab12 = [0] * (n1 + n2)
+    i1 = 0
+    i2 = 0
+    i = 0
+    while i1 < n1 and i2 < n2: 
+        if tab1[i1] < tab2[i2]:
+            tab12[i] = tab1[i1] 
+            i1 = i1 + 1 
+        else:
+            tab12[i] = tab2[i2]
+            i2 = i2 + 1 
+        i += 1
+    while i1 < n1:
+        tab12[i] = tab1[i1] 
+        i1 = i1 + 1
+        i = i + 1 
+    while i2 < n2:
+        tab12[i] = tab2[i2]
+        i2 = i2 + 1
+        i = i + 1 
+    return tab12
+  
+-------------------------
+8)def maximum_tableau(tab):
+    max = tab[0]
+
+    for x in tab:
+        if x > max:
+            max = x
+
+    return max
+----
+class Pile:
+    """Classe définissant une structure de pile."""
+    def __init__(self):
+        self.contenu = []
+
+    def est_vide(self):
+        """Renvoie un booléen indiquant si la pile est vide."""
+        return self.contenu == []
+
+    def empiler(self, v):
+        """Place l'élément v au sommet de la pile"""
+        self.contenu.append(v)
+
+    def depiler(self):
+        """
+        Retire et renvoie l'élément placé au sommet de la pile,
+        si la pile n’est pas vide. Produit une erreur sinon.
+        """
+        assert not self.est_vide()
+        return self.contenu.pop()
+
+def bon_parenthesage(ch):
+    """Renvoie un booléen indiquant si la chaîne ch 
+    est bien parenthésée"""
+    p = Pile()
+    for c in ch:
+        if c == '(': 
+            p.empiler(c)
+        elif c == ')': 
+            if p.est_vide():
+                return False
+            else:
+                p.depiler()
+    return p.est_vide()
+-------------------------
+9)
+def multiplication(n1, n2):
+    res = 0
+    abs_n1 = n1 if n1 > 0 else -n1
+    abs_n2 = n2 if n2 > 0 else -n2
+
+    x = abs_n2
+    while x > 0:
+        res += abs_n1
+        x -= 1
+
+    if (n1 < 0) ^ (n2 < 0):
+        res = -res
+
+    return res
+----
+def dichotomie(tab, x):
+    """
+    tab : tableau d'entiers trié dans l'ordre croissant
+    x : nombre entier
+    La fonction renvoie True si tab contient x et False sinon
+    """
+    debut = 0
+    fin = len(tab) - 1
+    while debut <= fin:
+        m = (debut + fin) // 2 
+        if x == tab[m]:
+            return True 
+        if x > tab[m]:
+            debut = m + 1
+        else:
+            fin = m - 1 
+    return False 
+--------------------------
+10)
+def recherche(tab, n):
+    debut = 0
+    fin = len(tab) - 1
+    while debut <= fin:
+        m = (debut + fin) // 2
+        if n == tab[m]:
+            return m
+        elif n > tab[m]:
+            debut = m + 1
+        else:
+            fin = m - 1
+    return None
+----
+def position_alphabet(lettre):
+    '''Renvoie la position de la lettre dans l'alphabet'''
+    return ord(lettre) - ord('A')
+
+def cesar(message, decalage):
+    '''Renvoie le message codé par la méthode de César
+    pour le decalage donné'''
+    resultat = ''
+    for c in message: 
+        if 'A' <= c and c <= 'Z':
+            indice = (position_alphabet(c) + decalage) % 26 
+            resultat = resultat + alphabet[indice]
+        else:
+            resultat = resultat + c
+    return resultat
+--------------------------
+11)
+def parcours_largeur(abr):
+    l = []
+    f = [abr]
+    while f:
+        a = f.pop(0)
+        if a is None:
+            continue
+        f.append(a[0])
+        f.append(a[2])
+        l.append(a[1])
+
+    return l
+----
+def somme_max(tab):
+    n = len(tab)
+    sommes_max = [0]*n
+    sommes_max[0] = tab[0]
+    # on calcule la plus grande somme se terminant en i
+    for i in range(1,n):
+        if sommes_max[i - 1] + tab[i] > tab[i]: 
+            sommes_max[i] = sommes_max[i - 1] + tab[i] 
+        else:
+            sommes_max[i] = tab[i]
+    # on en déduit la plus grande somme de celles-ci
+    maximum = 0
+    for i in range(1, n):
+        if sommes_max[i] > sommes_max[maximum]: 
+            maximum = i
+
+    return sommes_max[maximum]
+-------------------------
+12)
+def fusion(tab1, tab2):
+    new_tab = []
+    i1 = i2 = 0
+    n1 = len(tab1)
+    n2 = len(tab2)
+    while i1 < n1 and i2 < n2:
+        if tab1[i1] < tab2[i2]:
+            new_tab.append(tab1[i1])
+            i1 += 1
+        else:
+            new_tab.append(tab2[i2])
+            i2 += 1
+    while i1 < n1:
+        new_tab.append(tab1[i1])
+        i1 += 1
+    while i2 < n2:
+        new_tab.append(tab2[i2])
+        i2 += 1
+    return new_tab
+----
+def traduire_romain(nombre):
+    """ Renvoie l'écriture décimale du nombre donné en chiffres
+    romains """
+    if len(nombre) == 1:
+        return romains[nombre[0]]
+    elif romains[nombre[0]] >= romains[nombre[1]]: 
+        return romains[nombre[0]] + traduire_romain(nombre[1:]) 
+    else:
+        return traduire_romain(nombre[1:]) - romains[nombre[0]]
+----------------------------
+13)
+def recherche(elt, tab):
+    elt_index = None
+    for i, x in enumerate(tab):
+        if x == elt:
+            elt_index = i
+            break
+
+    return elt_index
+----
+def insere(tab, a):
+    """
+    Insère l'élément a (int) dans le tableau tab (list)
+    trié par ordre croissant à sa place et renvoie le
+    nouveau tableau.
+    """
+    tab_a = [ a ] + tab # nouveau tableau contenant a 
+                        # suivi des éléments de tab
+    i = 0
+    while i < len(tab) and a > tab[i]: 
+        tab_a[i] = tab_a[i+1] 
+        tab_a[i+1] = a
+        i = i + 1 
+    return tab_a
+----------------------------
+14)
+from random import randint
+
+def lancer(n):
+    tab = [randint(1, 6) for _ in range(n)]
+    return tab
+
+def paire_6(tab):
+    nb_6 = 0
+    for x in tab:
+        if x == 6:
+            nb_6 += 1
+    
+    return nb_6 >= 2
+----
+def nombre_lignes(image):
+    '''renvoie le nombre de lignes de l'image'''
+    return len(image) 
+
+def nombre_colonnes(image):
+    '''renvoie la largeur de l'image'''
+    return len(image[0]) 
+
+def negatif(image):
+    '''renvoie le negatif de l'image sous la forme
+       d'une liste de listes'''
+    # on cree une image de 0 aux memes dimensions 
+    # que le parametre image
+    nouvelle_image = [[0 for k in range(nombre_colonnes(image))]
+         for i in range(nombre_lignes(image))]
+
+    for i in range(nombre_lignes(image)):
+        for j in range(nombre_colonnes(image)): 
+            nouvelle_image[i][j] = 255 - image[i][j] 
+    return nouvelle_image
+
+def binaire(image, seuil):
+    '''renvoie une image binarisee de l'image sous la forme
+       d'une liste de listes contenant des 0 si la valeur
+       du pixel est strictement inferieure au seuil et 255 sinon'''
+    nouvelle_image = [[0] * nombre_colonnes(image)
+                      for i in range(nombre_lignes(image))]
+
+    for i in range(nombre_lignes(image)):
+        for j in range(nombre_colonnes(image)): 
+            if image[i][j] < seuil : 
+                nouvelle_image[i][j] = 0 
+            else:
+                nouvelle_image[i][j] = 255 
+    return nouvelle_image
+-----------------------------
+15)
+def multiplication(n1, n2):
+    res = 0
+    abs_n1 = n1 if n1 > 0 else -n1
+    abs_n2 = n2 if n2 > 0 else -n2
+    x = 0
+    while x < abs_n2:
+        res += abs_n1
+        x += 1
+
+    if (n1 < 0) ^ (n2 < 0):
+        res = -res
+
+    return res
+----
+def chercher(tab, x, i, j):
+    '''Renvoie l'indice de x dans tab, si x est dans tab, 
+    None sinon.
+    On suppose que tab est trié dans l'ordre croissant.'''
+    if i > j:
+        return None
+    m = (i + j) // 2 
+    if tab[m] < x: 
+        return chercher(tab, x, m+1, j) 
+    elif tab[m] > x:
+        return chercher(tab, x, i, m-1) 
+    else:
+        return m 
+----------------------------
+16)
+def moyenne(notes):
+    somme_notes = 0
+    somme_coefs = 0
+    for note, coef in notes:
+        somme_notes += note * coef
+        somme_coefs += coef
+
+    moyenne = somme_notes / somme_coefs
+    return moyenne
+----
+def ligne_suivante(ligne):
+    '''Renvoie la ligne suivant ligne du triangle de Pascal'''
+    ligne_suiv = [1] 
+    for i in range(len(ligne)-1): 
+        ligne_suiv.append(ligne[i]+ligne[i+1]) 
+    ligne_suiv.append(1) 
+    return ligne_suiv
+
+def pascal(n):
+    '''Renvoie le triangle de Pascal de hauteur n'''
+    triangle = [ [1] ]
+    for k in range(n): 
+        ligne_k = ligne_suivante(triangle[-1]) 
+        triangle.append(ligne_k)
+    return triangle
+-----------------------------
+17)
+def taille(a):
+    if a is None:
+        return 0
+    return taille(a.gauche) + taille(a.droit) + 1
+
+def hauteur(a):
+    if a is None:
+        return -1
+    return max(hauteur(a.gauche), hauteur(a.droit)) + 1
+
+class Noeud:
+    def __init__(self, etiquette, gauche, droit):
+        self.v = etiquette
+        self.gauche = gauche
+        self.droit = droit
+----
+def ajoute(indice, element, tab):
+    '''Renvoie un nouveau tableau obtenu en insérant
+    element à l'indice indice dans le tableau tab.'''
+    nbre_elts = len(tab)
+    tab_ins = [0] * (nbre_elts + 1)
+    for i in range(indice):
+        tab_ins[i] = tab[i] 
+    tab_ins[indice] = element 
+    for i in range(indice + 1, nbre_elts + 1):
+        tab_ins[i] = tab[i-1] 
+    return tab_ins
+----------------------------
+18)def moyenne(tab):
+    somme = 0
+    coeff = len(tab)
+    for x in tab:
+        somme += x
+
+    return somme / coeff
+----
+def dichotomie(tab, x):
+    debut = 0
+    fin = len(tab) - 1 
+    while debut <= fin:
+        m = (debut + fin) // 2
+        if x == tab[m]:
+            return True 
+        if x > tab[m]:
+            debut = m + 1 
+        else:
+            fin = m - 1
+    return False
+---------------------------
+19)
+def recherche_min(tab):
+    indice_min = 0
+    for i, x in enumerate(tab):
+        if x < tab[indice_min]:
+            indice_min = i
+        
+    return indice_min
+----
+def separe(tab):
+    '''Separe les 0 et les 1 dans le tableau tab'''
+    gauche = 0
+    droite = len(tab) - 1 
+    while gauche < droite:
+        if tab[gauche] == 0 :
+            gauche = gauche + 1 
+        else:
+            tab[gauche] = tab[droite]
+            tab[droite] = 1
+            droite = droite - tab[droite] 
+    return tab
+---------------------------
+20)
+def min_et_max(tab):
+    dico = {"min" : tab[0], "max": tab[0]}
+    for x in tab:
+        if x < dico["min"]:
+            dico["min"] = x
+        if x > dico["max"]:
+            dico["max"] = x
+    return dico
+----
+class Carte:
+    def __init__(self, c, v):
+        """Initialise les attributs couleur (entre 1 et 4), 
+        et valeur (entre 1 et 13). """
+        self.couleur = c
+        self.valeur = v
+
+    def recuperer_valeur(self):
+        
+        valeurs = ['As','2', '3', '4', '5', '6', '7', '8', 
+                   '9', '10', 'Valet', 'Dame', 'Roi']
+        return valeurs[self.valeur - 1]
+
+    def recuperer_couleur(self):
+
+        couleurs = ['pique', 'coeur', 'carreau', 'trèfle']
+        return couleurs[self.couleur - 1]
+
+class Paquet_de_cartes:
+    def __init__(self):
+        
+        self.paquet = []
+        for couleur in range(1, 5):
+            for valeur in range(1, 14):
+                self.paquet.append(Carte(couleur, valeur))
+
+    def recuperer_carte(self, pos):
+        assert 0 <= pos <= 51
+        return self.paquet[pos]
+----------------------------
+21)def indices_maxi(tab):
+    maxi = tab[0]
+    indices = []
+    for i, x in enumerate(tab):
+        if x == maxi:
+            indices.append(i)
+        elif x > maxi:
+            maxi = x
+            indices = [i]
+
+    return (maxi, indices)
+----
+def renverse(pile):
+    pile_inverse = [] 
+    while pile != []:
+        pile_inverse.append(pile.pop()) 
+    return pile_inverse
+
+
+def positifs(pile):
+    pile_positifs = [] 
+    while pile != []:
+        x = pile.pop() 
+        if x >= 0: 
+            pile_positifs.append(x)
+    return renverse(pile_positifs) 
+----------------------------
+22)def recherche(elt, tab):
+    indice = None
+    for i, x in enumerate(tab):
+        if x == elt:
+            indice = i
+   
+    return indice
+----
+class AdresseIP:
+    def __init__(self, adresse):
+        self.adresse = adresse 
+
+    def liste_octets(self):
+        return [int(i) for i in self.adresse.split(".")]
+
+    def est_reservee(self):
+        reservees = [ "192.168.0.0", "192.168.0.255" ] 
+        return self.adresse in reservees 
+
+    def adresse_suivante(self):
+        octets = self.liste_octets() 
+        if octets[-1] == 254: 
+            return None
+        octet_nouveau = octets[-1] + 1
+        return AdresseIP('192.168.0.' + str(octet_nouveau))
+------------------------------
+23)
+def effectif_notes(notes_eval):
+    liste_effectifs = [0] * 11
+    for x in notes_eval:
+        liste_effectifs[x] += 1
+    return liste_effectifs
+
+def notes_triees(notes_eval):
+    liste_triee = []
+    liste_effectifs = effectif_notes(notes_eval)
+    for note, eff_note in enumerate(liste_effectifs):
+        for _ in range(eff_note):
+            liste_triee.append(note)
+
+    return liste_triee
+----
+def dec_to_bin(nb_dec):
+    q, r = nb_dec // 2, nb_dec % 2
+    if q == 0: 
+        return str(r)
+    else:
+        return dec_to_bin(q) + str(r)
+
+def bin_to_dec(nb_bin):
+    if len(nb_bin) == 1:
+        if nb_bin[0] == '0': 
+            return 0
+        else:
+            return 1 
+    else:
+        if nb_bin[-1] == '0':
+            bit_droit = 0
+        else:
+            bit_droit = 1
+        return 2 * bin_to_dec(nb_bin[:-1]) + bit_droit 
+-----------------------------
+24)
+def enumere(tab):
+    d = {c : [] for c in tab}
+    for i, c in enumerate(tab):
+        d[c].append(i)
+
+    return d
+----
+class Noeud:
+    """Classe représentant un noeud d'un arbre binaire"""
+    def __init__(self, etiquette, gauche, droit):
+        """Crée un noeud de valeur etiquette avec 
+        gauche et droit comme fils."""
+        self.etiquette = etiquette
+        self.gauche = gauche
+        self.droit = droit
+
+def parcours(arbre, liste):
+    if arbre != None:
+        parcours(arbre.gauche, liste)
+        liste.append(arbre.etiquette)
+        parcours(arbre.droit, liste)
+    return liste
+
+def insere(arbre, cle):
+    if arbre == None:
+        return Noeud(cle, None, None) # creation d'une feuille
+    else:
+        if cle < arbre.etiquette: 
+            arbre.gauche = insere(arbre.gauche, cle)
+        else:
+            arbre.droit = insere(arbre.droite, cle)
+        return arbre
+----------------------------
+25)
+def annee_temperature_minimale(t_moy, annees):
+    min_t = t_moy[0]
+    min_a = 0
+    for t, a in zip(t_moy, annees):
+        if t <= min_t:
+            min_t = t
+            min_a = a
+
+    return (min_t, min_a)
+----
+def inverse_chaine(chaine):
+    resultat = "" 
+    for caractere in chaine:
+        resultat = caractere + resultat 
+    return resultat
+
+def est_palindrome(chaine):
+    inverse = inverse_chaine(chaine)
+    return chaine == inverse 
+
+def est_nbre_palindrome(nbre):
+    chaine = str(nbre) 
+    return est_palindrome(chaine)
+----------------------------
+26)
+def ajoute_dictionnaires(d1, d2):
+    d = {}
+    for cle in d1:
+        d[cle] = d1[cle]
+    for cle in d2:
+        if cle in d:
+            d[cle] += d2[cle]
+        else:
+            d[cle] = d2[cle]
+
+    return d
+----
+from random import randint
+
+def nombre_coups():
+    nombre_cases = 12
+    cases_vues = [ False ] * nombre_cases
+    nombre_cases_vues = 1
+    cases_vues[0] = True
+    case_en_cours = 0
+    n = 0 
+    while nombre_cases_vues < nombre_cases: 
+        x = randint(1, 6)
+        case_en_cours = (case_en_cours + x) % 12 
+        if not cases_vues[case_en_cours]:
+            cases_vues[case_en_cours] = True
+            nombre_cases_vues = nombre_cases_vues + 1 
+        n = n + 1 
+    return n
+-----------------------------
+27)
+def verifie(tab):
+    for i in range(len(tab) - 1):
+        if tab[i] > tab[i+1]:
+            return False
+        
+    return True
+----
+def depouille(urne):
+    resultat = {} 
+    for bulletin in urne:
+        if bulletin in resultat: 
+            resultat[bulletin] = resultat[bulletin] + 1
+        else:
+            resultat[bulletin] = 1
+    return resultat
+
+def vainqueurs(election):
+    nmax = 0
+    for candidat in election:
+        if election[candidat] > nmax : 
+            nmax = election[candidat] 
+    liste_finale = [ nom for nom in election if election[nom] == nmax ] 
+    return liste_finale 
+----------------------------
+28)
+def a_doublon(tab):
+    for i in range(len(tab) - 1):
+        if tab[i] == tab[i+1]:
+            return True
+    return False
+----
+def voisinage(n, ligne, colonne):
+    voisins = []
+    for dl in range(-1, 2):
+        for dc in range(-1, 2):
+            l = ligne + dl
+            c = colonne + dc
+            if (l, c) != (ligne, colonne) \
+                    and 0 <= l < n and 0 <= c < n:
+                voisins.append((l,c))
+    return voisins
+
+def incremente_voisins(grille, ligne, colonne):
+    voisins = voisinage(len(grille), ligne, colonne) 
+    for l, c in voisins:
+        if grille[l][c] != -1: # si ce n'est pas une bombe 
+            grille[l][c] += 1  # on ajoute 1 à sa valeur 
+
+def genere_grille(bombes):
+    n = len(bombes)
+    
+    grille = [[0 for colonne in range(n)] for ligne in range(n)]
+    
+    for ligne, colonne in bombes:
+        grille[ligne][colonne] = -1 
+        incremente_voisins(grille, ligne, colonne)  
+    return grille
+-----------------------------
+29)def selection_enclos(animaux, num_enclos):
+    return [d for d in animaux if d["enclos"] == num_enclos]
+----
+def trouver_intrus(tab, g, d):
+    if g == d:
+        return tab[g] 
+    else:
+        nombre_de_triplets = (d - g) // 3 
+        indice = g + 3 * (nombre_de_triplets // 2)
+        if tab[indice] == tab[indice + 1]: 
+            return trouver_intrus(tab, indice+3, d) 
+        else:
+            return trouver_intrus(tab, g, indice)
+-----------------------------
+30)def delta(liste):
+    delta_liste = [liste[0]]
+    for i in range(len(liste) - 1):
+        x = liste[i+1] - liste[i]
+        delta_liste.append(x)
+
+    return delta_liste
+----
+class Expr:
+    def __init__(self, g, v, d):
+        self.gauche = g
+        self.valeur = v
+        self.droite = d
+
+    def est_une_feuille(self):
+        return self.gauche is None and self.droite is None
+
+    def infixe(self):
+        s = "" 
+        if self.gauche is not None:
+            s = s + '(' + self.gauche.infixe() 
+        s = s + str(self.valeur)
+        if self.droite is not None: 
+            s = s + self.droite.infixe() + ')'
+        return s
+-----------------------------
+31)def recherche_motif(motif, texte):
+    pos_liste = []
+    for i in range(len(texte)):
+        if texte[i:].startswith(motif):
+            pos_liste.append(i)
+
+    return pos_liste
+----
+def parcours(adj, x, acc):
+    if x not in acc: 
+        acc.append(x)
+        for y in adj[x]: 
+            parcours(adj, y, acc) 
+
+def accessibles(adj, x):
+    acc = []
+    parcours(adj, x, acc) 
+    return acc
+----------------------------
+32)def occurrences(caractere, chaine):
+    occ = 0
+    for c in chaine:
+        if c == caractere:
+            occ += 1
+
+    return occ
+----
+def rendu_glouton(a_rendre, rang):
+    if a_rendre == 0:
+        return [] 
+    v = valeurs[rang]
+    if v <= a_rendre: 
+        return [v] + rendu_glouton(a_rendre - v, rang) 
+    else:
+        return rendu_glouton(a_rendre, rang + 1) 
+----------------------------
+33)def insertion_abr(a, cle):
+    g = a[0]
+    v = a[1]
+    d = a[2]
+    if a[1] > cle:
+        if a[0] is None:
+            g = (None, cle, None)
+        else:
+            g = insertion_abr(a[0], cle)
+    else:
+        if a[2] is None:
+            d = (None, cle, None)
+        else:
+            d = insertion_abr(a[2], cle)
+
+    return (g, v, d)
+----
+def empaqueter(liste_masses, c):
+    n = len(liste_masses)
+    nb_boites = 0
+    boites = [ 0 for _ in range(n) ]
+    for masse in liste_masses: 
+        i = 0
+        while i < nb_boites and boites[i] + masse > c: 
+            i = i + 1
+        if i == nb_boites:
+            nb_boites += 1
+        boites[i] = boites[i] + masse 
+    return nb_boites 
+--------------------------------
+34)def tri_selection(tab):
+    n = len(tab)
+    for i in range(n):
+        min = tab[i]
+        indice_min = i
+        for j in range(i, n):
+            if min > tab[j]:
+                min = tab[j]
+                indice_min = j
+        tab[indice_min] = tab[i]
+        tab[i] = min
+----
+from random import randint
+
+def plus_ou_moins():
+    nb_mystere = randint(1, 99) 
+    nb_test = int(input("Proposez un nombre entre 1 et 99 : "))
+    compteur = 1
+
+    while nb_mystere != nb_test and compteur < 10: 
+        compteur = compteur + 1
+        if nb_mystere > nb_test: 
+            nb_test = int(input("Trop petit ! Testez encore : "))
+        else:
+            nb_test = int(input("Trop grand ! Testez encore : "))
+
+    if nb_mystere == nb_test:
+        print ("Bravo ! Le nombre était ", nb_mystere) 
+        print("Nombre d'essais: ", compteur) 
+    else:
+        print ("Perdu ! Le nombre était ", nb_mystere) 
+---------------------------
+35)def max_dico(dico):
+    max_cle = 0
+    max_valeur = float("-inf")
+    for cle in dico:
+        if dico[cle] > max_valeur:
+            max_cle = cle
+            max_valeur = dico[cle]
+        
+    return (max_cle, max_valeur)
+----
+class Pile:
+    """Classe définissant une structure de pile."""
+    def __init__(self):
+        self.contenu = []
+
+    def est_vide(self):
+        """Renvoie un booléen indiquant si la pile est vide."""
+        return self.contenu == []
+
+    def empiler(self, v):
+        """Place l'élément v au sommet de la pile"""
+        self.contenu.append(v)
+
+    def depiler(self):
+        """
+        Retire et renvoie l'élément placé au sommet de la pile,
+        si la pile n’est pas vide. Produit une erreur sinon.
+        """
+        assert not self.est_vide()
+        return self.contenu.pop()
+
+def eval_expression(tab):
+    p = Pile()
+    for element in tab: 
+        if element != '+' and element != '*': 
+            p.empiler(element) 
+        else:
+            if element == "+": 
+                resultat = p.depiler() + p.depiler() 
+            else:
+                resultat = p.depiler() * p.depiler()
+            p.empiler(resultat) 
+    return p.depiler()
+----------------------------
+36)def nombre_de_mots(phrase):
+    nbr_espace = 0
+    for c in phrase:
+        if c == ' ':
+            nbr_espace += 1
+
+    nbr_mot = nbr_espace + 1
+
+    if phrase[-1] in ('?', '!'):
+        nbr_mot -= 1
+
+    return nbr_mot
+----
+class Noeud:
+    def __init__(self, etiquette):
+        '''Méthode constructeur pour la classe Noeud.
+        Crée une feuille d'étiquette donnée.'''
+        self.etiquette = etiquette
+        self.gauche = None
+        self.droit = None
+
+    def inserer(self, cle):
+        '''Insère la clé dans l'arbre binaire de recherche
+        en préservant sa structure.'''
+        if cle < self.etiquette:
+            if self.gauche != None:
+                self.gauche.inserer(cle)
+            else:
+                self.gauche = Noeud(cle)
+        else:
+            if self.droit != None:
+                self.droit.inserer(cle)
+            else:
+                self.droit = Noeud(cle) 
+
+arbre = Noeud(7)
+for cle in (3, 9, 1, 6):
+    arbre.inserer(cle)
+----------------------------
+37)def gb_vers_entier(tab):
+    res = 0
+    for bit in tab:
+        res *= 2
+        res += int(bit)
+
+    return res
+----
+def tri_insertion(tab):
+    n = len(tab)
+    for i in range(1, n):
+        valeur_insertion = tab[i] 
+        j = i
+        while j > 0 and valeur_insertion < tab[j-1]: 
+            tab[j] = tab[j-1]
+            j = j - 1 
+        tab[j] = valeur_insertion 
+-----------------------------
+38)def moyenne(tab):
+    somme = 0
+    for x in tab:
+        somme += x
+    
+    n = len(tab)
+    return somme / n
+----
+def binaire(a):
+    if a == 0:
+        return '0'
+    bin_a = "" 
+    while a : 
+        bin_a = str(a%2) + bin_a 
+        a = a//2
+    return bin_a
+---------------------------
+39)def moyenne(tab):
+    if not tab:
+        return None
+    
+    somme = 0
+    for x in tab:
+        somme += x
+    n = len(tab)
+    return somme / n
+----
+def tri(tab):
+    i = 1 # premier indice de la zone non triée 
+    j = len(tab) - 1 # dernier indice de la zone non triée 
+    while i < j:
+        if tab[i] == 0:
+            i = i + 1 
+        else:
+            valeur = tab[j]
+            tab[j] = 1 
+            tab[i] = valeur
+            j = j - 1 
+---------------------------
+40)
+def recherche_indices_classement(elt, tab):
+    res = ([], [], [])
+    for i, x in enumerate(tab):
+        if x < elt:
+            res[0].append(i)
+        elif x > elt:
+            res[2].append(i)
+        else:
+            res[1].append(i)
+
+    return res
+----
+def moyenne(nom, resultats):
+    if nom in resultats: 
+        notes = resultats[nom]
+        if notes == {}: # pas de notes 
+            return 0
+        total_points = 0 
+        total_coefficients = 0 
+        for valeurs, coef in notes.values(): 
+            note, coefficient = valeurs, coef
+            total_points = total_points + note * coefficient 
+            total_coefficients = total_coefficients + coefficient 
+        return round( total_points / total_coefficients, 1 ) 
+    else:
+        return None
+----------------------------
+41)def ou_exclusif(tab1, tab2):
+    res_tab = []
+    for x, y in zip(tab1, tab2):
+        res_tab.append(x ^ y)
+
+    return res_tab
+----
+class Carre:
+    def __init__(self, liste, n): 
+        self.ordre = n        
+        self.tableau = [[liste[i + j * n] for i in range(n)] 
+                        for j in range(n)] 
+                                   
+    def affiche(self):        
+        '''Affiche un carré''' 
+        for i in range(self.ordre): 
+            print(self.tableau[i]) 
+                                   
+    def somme_ligne(self, i): 
+        '''Calcule la somme des valeurs de la ligne i''' 
+        somme = 0             
+                                   
+        for j in range(self.ordre): 
+            somme = somme + self.tableau[i][j] 
+        return somme          
+                                   
+    def somme_col(self, j):   
+        '''Calcule la somme des valeurs de la colonne j''' 
+        somme = 0
+                                   
+        for i in range(self.ordre): 
+            somme = somme + self.tableau[i][j] 
+        return somme          
+                                   
+                                   
+    def est_semimagique(self): 
+        s = self.somme_ligne(0) 
+        #test de la somme de chaque ligne 
+        for i in range(len(self.tableau)): 
+            if self.somme_ligne(i) != s: 
+                return False 
+                                   
+        #test de la somme de chaque colonne 
+        for j in range(len(self.tableau[0])): 
+            if self.somme_col(j) != s: 
+                return False 
+                                   
+        return True 
+----------------------------
+42)
+def nb_repetitions(elt, tab):
+    nbr = 0
+    for x in tab:
+        if x == elt:
+            nbr += 1
+    return nbr
+----
+def binaire(a):
+    if a == 0:
+        return '0'
+    bin_a = "" 
+    while a: 
+        bin_a = str(a%2) + bin_a 
+        a = a//2 
+    return bin_a
+----------------------------
+43)
+def couples_consecutifs(tab):
+    n = len(tab)
+    res = []
+    for i in range(n - 1):
+        if abs(tab[i] - tab[i + 1]) == 1:
+            res.append((tab[i], tab[i+1]))
+----
+def colore_comp1(M, i, j, val):
+    if M[i][j] != 1:
+        return
+
+    M[i][j] = val
+
+    if i-1 >= 0: # propage en haut
+        colore_comp1(M, i-1, j, val)
+    if i+1 < len(M): # propage en bas 
+        colore_comp1(M, i+1, j, val) 
+    if j-1 >= 0: # propage à gauche 
+        colore_comp1(M, i, j-1, val) 
+    if j+1 < len(M[i]): # propage à droite 
+        colore_comp1(M, i, j+1, val)
+-----------------------------
+44)def moyenne(notes):
+    somme_notes = 0
+    somme_coefs = 0
+    for note, coef in notes:
+        somme_notes += note * coef
+        somme_coefs += coef
+
+    if somme_coefs == 0:
+       return None
+
+    return somme_notes / somme_coefs
+----
+def affiche(dessin):
+    ''' affichage d'une grille : les 1 sont représentés par 
+        un "*" , les 0 par une espace " " '''
+    for ligne in dessin:
+        affichage = ''
+        for col in ligne:
+            if col == 1:
+                affichage = affichage + "*"
+            else:
+                affichage = affichage + " "
+        print(affichage)
+
+
+def liste_zoom(liste_depart,k):
+    '''renvoie une liste contenant k fois chaque élément de
+       liste_depart'''
+    liste_zoomee = []
+    for elt in liste_depart : 
+        for i in range(k):
+            liste_zoomee.append(elt)
+
+    return liste_zoomee
+
+def dessin_zoom(grille,k):
+    '''renvoie une grille où les lignes sont zoomées k fois 
+       ET répétées k fois'''
+    grille_zoomee=[]
+    for ligne in grille:
+        ligne_zoomee = liste_zoom(ligne, k) 
+        for i in range(k):
+            grille_zoomee.append(ligne_zoomee) 
+    return grille_zoomee
+----------------------------
+45)def correspond(mot, mot_a_trous):
+    if len(mot) != len(mot_a_trous):
+        return False
+    
+    for c_mot, c_trou in zip(mot, mot_a_trous):
+        if c_mot != c_trou and c_trou != "*":
+            return False
+    
+    return True
+----
+def est_cyclique(plan):
+    expediteur = 'A'
+    destinataire = plan['A'] 
+    nb_destinataires = 1
+
+    while destinataire != expediteur:
+        destinataire = plan[destinataire] 
+        nb_destinataires = nb_destinataires + 1
+
+    return nb_destinataires == len(plan) 
+    return res
+---------------------------
+46)def compte_occurrences(x, tab):
+    nbr = 0
+    for e in tab:
+        if x == e:
+            nbr += 1
+        
+    return nbr
+----
+def rendu_monnaie(somme_due, somme_versee):
+    '''Renvoie la liste des pièces à rendre pour rendre la monnaie
+    lorsqu'on doit rendre somme_versee - somme_due'''
+    rendu = [] 
+    a_rendre = somme_versee - somme_due 
+    i = len(pieces) - 1
+    while a_rendre > 0: 
+        while pieces[i] > a_rendre:
+            i = i - 1
+        rendu.append(pieces[i]) 
+        a_rendre = a_rendre - pieces[i]
+    return rendu
+---------------------------
+47)def taille(arbre, lettre):
+    if lettre == '':
+        return 0
+    
+    gauche = arbre[lettre][0]
+    droit = arbre[lettre][1]
+    
+    taille_g = taille(a, gauche)
+    taille_d = taille(a, droit)
+
+    return taille_g + taille_d + 1
+----
+def echange(tab, i, j):
+    '''Echange les éléments d'indice i et j dans le tableau tab.'''
+    temp = tab[i] 
+    tab[i] = tab[j] 
+    tab[j] = temp
+
+def tri_selection(tab):
+    '''Trie le tableau tab dans l'ordre croissant
+    par la méthode du tri par sélection.'''
+    N = len(tab)
+    for k in range(N): 
+        imin = k
+        for i in range(k+1, N): 
+            if tab[i] < tab[imin]: 
+                imin = i
+        echange(tab, k, imin) 
+-----------------------------
+48)def recherche(tab, n):
+    i_elt = None
+    for i, x in enumerate(tab):
+        if x == n:
+            i_elt = i
+        
+    return i_elt
+----
+def distance_carre(point1, point2):
+    """ Calcule et renvoie la distance au carre entre 
+    deux points."""
+    return (point1[0] - point2[0])**2 + (point1[1] - point2[1])**2 
+
+def point_le_plus_proche(depart, tab):
+    """ Renvoie les coordonnées du premier point du tableau tab se 
+    trouvant à la plus courte distance du point depart."""
+    min_point = tab[0]
+    min_dist = distance_carre(tab[0], depart) 
+    for i in range(1, len(tab)):
+        if distance_carre(tab[i], depart) < min_dist: 
+            min_point = tab[i]
+            min_dist = distance_carre(tab[i], depart)
+    return min_point
